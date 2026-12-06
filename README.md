@@ -7,19 +7,33 @@ Markdown → Reveal.js 课件编译器，本站 `teaching/*.html` 的唯一生�
 
 ## 依赖
 
+用 [uv](https://docs.astral.sh/uv/) 管理依赖（自动创建 `.venv`，按 `uv.lock` 锁定版本）：
+
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+uv sync
 ```
+
+不需要 `python3 -m venv` 或 `pip install`；依赖声明在 `pyproject.toml`。
 
 ## 用法
 
-```bash
-# 在站点仓库根目录执行（默认 --root 为当前目录）
-python3 tools/slides-builder/build_slides.py              # 编译 slides/**/*.md
-python3 tools/slides-builder/build_slides.py slides/c/fork.md   # 只编译一份
+在本工具仓库执行：
 
-# 站点在别处
-python3 build_slides.py --root ../syaojun.github.io
+```bash
+uv run build_slides.py                                   # 编译 slides/**/*.md
+uv run build_slides.py slides/c/fork.md                  # 只编译一份
+
+# Markdown 直接放在仓库根目录（如 gpu-direct-ssd.md）
+uv run build_slides.py gpu-direct-ssd.md --slides-dir .
+
+# 编译另一个站点的 slides
+uv run build_slides.py --root ../syaojun.github.io
+```
+
+如果从站点仓库调用，用 `--project` 指向本工具以复用它的环境：
+
+```bash
+uv run --project tools/slides-builder tools/slides-builder/build_slides.py slides/c/fork.md
 ```
 
 参数：
